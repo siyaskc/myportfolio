@@ -1,0 +1,1483 @@
+/* ===================================================================
+ * Modernized Executive LinkedIn Portfolio Design System
+ * Crisp Pearl-Slate Canvas · Luminous White Cards · Executive Sapphire
+ * Guided by Luther's Fluid Motion & PDF Visual Clarity Principles
+ * =================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
+:root {
+    /* Typography override — Crisp neo-grotesque pairing */
+    --font-1 : "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-2 : "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono : "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Executive Light Palette (replacing Luther dark/gold tokens globally) */
+    --color-1               : #0A66C2;
+    --color-1-light         : #2563EB;
+    --color-1-dark          : #084E96;
+    --color-1-darker        : #06396F;
+    --color-2               : #1D4ED8;
+
+    --color-body            : #F3F6FA;
+    --color-preloader-bg    : #F3F6FA;
+    --color-loader          : #0A66C2;
+    --color-text            : #334155;
+    --color-text-dark       : #0F172A;
+    --color-text-light      : #64748B;
+    --color-border          : #E2E8F0;
+
+    --surface-card          : #FFFFFF;
+    --surface-subtle        : #F8FAFC;
+    --surface-tint          : #EFF6FF;
+    --surface-pill          : #F1F5F9;
+
+    --ink-1                 : #0F172A;
+    --ink-2                 : #334155;
+    --ink-3                 : #64748B;
+
+    --accent                : #0A66C2;
+    --accent-hover          : #1D4ED8;
+    --accent-soft           : #EFF6FF;
+    --accent-border         : rgba(10, 102, 194, 0.24);
+
+    --border-subtle         : #E2E8F0;
+    --border-strong         : #CBD5E1;
+
+    --shadow-card           : 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -8px rgba(15, 23, 42, 0.06);
+    --shadow-card-hover     : 0 6px 14px rgba(15, 23, 42, 0.06), 0 22px 42px -12px rgba(10, 102, 194, 0.14);
+
+    --radius-card           : 16px;
+    --radius-sub            : 12px;
+    --ease-fluid            : cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base overrides over Luther stylesheet */
+body {
+    background-color : var(--color-body);
+    color            : var(--ink-2);
+    font-family      : var(--font-1);
+    font-weight      : 400;
+    overflow-x       : hidden;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family    : var(--font-2);
+    color          : var(--ink-1);
+    letter-spacing : -0.02em;
+}
+
+a {
+    color : var(--accent);
+}
+
+a:hover,
+a:focus,
+a:active {
+    color : var(--accent-hover);
+}
+
+#preloader {
+    background : var(--color-body);
+}
+
+#loader {
+    background-color : var(--accent);
+}
+
+/* Override any base margin collapses cleanly inside cards using zero-specificity :where */
+:where(.profile-feed) img,
+:where(.profile-feed) p,
+:where(.profile-feed) ul {
+    margin-bottom : 0;
+}
+
+/* Subtle top reading progress line */
+.scroll-progress {
+    position       : fixed;
+    top            : 0;
+    left           : 0;
+    width          : 100%;
+    height         : 2.5px;
+    z-index        : 250;
+    pointer-events : none;
+    background     : transparent;
+}
+
+.scroll-progress__bar {
+    width            : 100%;
+    height           : 100%;
+    background       : linear-gradient(90deg, var(--accent), #3B82F6);
+    transform        : scaleX(0);
+    transform-origin : left center;
+    will-change      : transform;
+}
+
+/* Concentric Luther-inspired backdrop rings adapted cleanly to light slate */
+.s-pagewrap .circles {
+    top            : 12vh;
+    left           : calc(100% - 34vw);
+    opacity        : 1;
+    will-change    : transform;
+    pointer-events : none;
+}
+
+.s-pagewrap .circles span {
+    border-color : rgba(10, 102, 194, 0.08);
+    opacity      : 1;
+}
+
+.s-pagewrap .circles--secondary {
+    --circle-width : 52vw;
+    top            : 56%;
+    left           : -24vw;
+}
+
+.s-pagewrap .circles--secondary span {
+    border-color : rgba(15, 23, 42, 0.05);
+}
+
+/* -------------------------------------------------------------------
+ * Light Glass Header Bar
+ * ------------------------------------------------------------------- */
+.s-header {
+    transition : transform 0.55s var(--ease-fluid), opacity 0.55s var(--ease-fluid);
+}
+
+.header-mobile {
+    background-color : rgba(255, 255, 255, 0.92);
+    backdrop-filter  : blur(14px);
+    -webkit-backdrop-filter : blur(14px);
+    border-bottom    : 1px solid var(--border-subtle);
+    box-shadow       : 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.mobile-home-link a {
+    color       : var(--ink-1);
+    font-family : var(--font-2);
+    font-weight : 700;
+    font-size   : 1.3rem;
+}
+
+.mobile-home-link a:hover,
+.mobile-home-link a:focus {
+    color : var(--accent);
+}
+
+.mobile-menu-toggle span,
+.mobile-menu-toggle span::before,
+.mobile-menu-toggle span::after {
+    background-color : var(--ink-1);
+}
+
+.mobile-menu-toggle.is-clicked span {
+    background-color : transparent;
+}
+
+.mobile-menu-toggle.is-clicked span::before,
+.mobile-menu-toggle.is-clicked span::after {
+    background-color : var(--ink-1);
+}
+
+.main-nav ul {
+    background-color        : rgba(255, 255, 255, 0.88);
+    backdrop-filter         : blur(18px);
+    -webkit-backdrop-filter : blur(18px);
+    border-color            : var(--border-subtle);
+    box-shadow              : 0 6px 24px rgba(15, 23, 42, 0.05);
+    border-bottom-left-radius  : 10px;
+    border-bottom-right-radius : 10px;
+}
+
+.main-nav li {
+    border-right-color : var(--border-subtle);
+}
+
+.main-nav a {
+    color          : var(--ink-2);
+    font-family    : var(--font-1);
+    font-size      : 1.1rem;
+    font-weight    : 600;
+    letter-spacing : 0.14em;
+    white-space    : nowrap;
+    text-align     : center;
+    padding        : 0 1.4rem;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    color : var(--accent);
+}
+
+.main-nav .home-link {
+    color       : var(--ink-1);
+    font-family : var(--font-2);
+    font-weight : 800;
+    letter-spacing : 0.08em;
+}
+
+.main-nav .current a {
+    background-color : var(--accent-soft);
+    color            : var(--accent);
+}
+
+/* -------------------------------------------------------------------
+ * Feed Layout Container (Modernized LinkedIn Profile Spine)
+ * ------------------------------------------------------------------- */
+.s-content {
+    position       : relative;
+    z-index        : 2;
+    padding-top    : calc(var(--header-height) + 3.4rem);
+    padding-bottom : 4.8rem;
+}
+
+.feed-container {
+    width          : 92%;
+    max-width      : 1120px;
+    margin         : 0 auto;
+    display        : flex;
+    flex-direction : column;
+    gap            : 2.6rem;
+}
+
+.target-section {
+    scroll-margin-top : calc(var(--header-height) + 2.4rem);
+}
+
+/* Shared Luminous White Card */
+.profile-card {
+    background    : var(--surface-card);
+    border        : 1px solid var(--border-subtle);
+    border-radius : var(--radius-card);
+    box-shadow    : var(--shadow-card);
+    padding       : 3.6rem 4rem;
+    position      : relative;
+    transition    : border-color 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
+}
+
+.profile-card:hover {
+    border-color : var(--border-strong);
+}
+
+.card-section-head {
+    display         : flex;
+    align-items     : flex-end;
+    justify-content : space-between;
+    gap             : 2rem;
+    margin-bottom   : 2.6rem;
+    padding-bottom  : 1.8rem;
+    border-bottom   : 1px solid var(--border-subtle);
+}
+
+.card-section-head .text-pretitle {
+    margin-left    : 0;
+    margin-bottom  : 0.55rem;
+    transform      : none;
+    color          : var(--accent);
+    font-weight    : 600;
+    font-size      : 1.2rem;
+    letter-spacing : 0.22em;
+}
+
+.card-section-head .text-pretitle.with-line {
+    padding-left : 4.2rem;
+    transform    : none;
+    color        : var(--accent);
+}
+
+.card-section-head .text-pretitle.with-line::before {
+    width            : 2.8rem;
+    height           : 2px;
+    border-radius    : 2px;
+    background-color : var(--accent);
+}
+
+.section-heading {
+    font-family    : var(--font-2);
+    font-size      : clamp(2.5rem, 3vw, 3.2rem);
+    font-weight    : 700;
+    line-height    : 1.18;
+    letter-spacing : -0.025em;
+    margin         : 0;
+    color          : var(--ink-1);
+}
+
+.section-sub {
+    font-size   : 1.45rem;
+    font-weight : 400;
+    line-height : 1.5;
+    color       : var(--ink-3);
+    max-width   : 36rem;
+    text-align  : right;
+}
+
+/* -------------------------------------------------------------------
+ * 1. Profile Header & Daylight Architectural Cover Banner
+ * ------------------------------------------------------------------- */
+.profile-hero-card {
+    padding  : 0;
+    overflow : hidden;
+}
+
+.profile-banner {
+    position      : relative;
+    height        : 22.5rem;
+    overflow      : hidden;
+    background    :
+        radial-gradient(62% 115% at 88% 15%, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0) 68%),
+        radial-gradient(48% 95% at 12% 88%, rgba(14, 165, 233, 0.12) 0%, transparent 65%),
+        linear-gradient(135deg, #EEF4FC 0%, #F8FAFC 52%, #E2ECFA 100%);
+    border-bottom : 1px solid var(--border-subtle);
+}
+
+.profile-banner__art {
+    position       : absolute;
+    inset          : -10%;
+    width          : 120%;
+    height         : 120%;
+    pointer-events : none;
+    will-change    : transform;
+}
+
+.profile-banner__art svg {
+    width   : 100%;
+    height  : 100%;
+    display : block;
+}
+
+.profile-banner__badge {
+    position                : absolute;
+    right                   : 2.8rem;
+    bottom                  : 2rem;
+    display                 : inline-flex;
+    align-items             : center;
+    gap                     : 0.85rem;
+    padding                 : 0.65rem 1.45rem;
+    border-radius           : 999px;
+    background              : rgba(255, 255, 255, 0.88);
+    backdrop-filter         : blur(12px);
+    -webkit-backdrop-filter : blur(12px);
+    border                  : 1px solid var(--border-strong);
+    box-shadow              : 0 4px 14px rgba(15, 23, 42, 0.06);
+    font-size               : 1.15rem;
+    font-weight             : 600;
+    letter-spacing          : 0.12em;
+    text-transform          : uppercase;
+    color                   : var(--ink-1);
+}
+
+.profile-banner__dot {
+    width         : 7px;
+    height        : 7px;
+    border-radius : 50%;
+    background    : var(--accent);
+    box-shadow    : 0 0 0 3px rgba(10, 102, 194, 0.16);
+}
+
+.profile-header-body {
+    padding  : 0 4rem 3.8rem;
+    position : relative;
+}
+
+.profile-top-row {
+    display         : flex;
+    align-items     : flex-end;
+    justify-content : space-between;
+    gap             : 2.4rem;
+    margin-top      : -7.8rem;
+    margin-bottom   : 2.2rem;
+}
+
+.profile-avatar-wrap {
+    width         : 15.6rem;
+    height        : 15.6rem;
+    border-radius : 50%;
+    padding       : 5px;
+    background    : var(--surface-card);
+    border        : 1px solid var(--border-subtle);
+    box-shadow    : 0 14px 32px rgba(15, 23, 42, 0.14);
+    flex-shrink   : 0;
+    position      : relative;
+    z-index       : 3;
+    transition    : transform 0.45s var(--ease-fluid), box-shadow 0.35s ease;
+}
+
+.profile-avatar-wrap:hover {
+    transform  : translate3d(0, -3px, 0);
+    box-shadow : 0 18px 38px rgba(10, 102, 194, 0.18);
+}
+
+.profile-avatar {
+    width           : 100%;
+    height          : 100%;
+    border-radius   : 50%;
+    object-fit      : cover;
+    object-position : center 15%;
+    display         : block;
+}
+
+.profile-affiliations {
+    display        : flex;
+    flex-wrap      : wrap;
+    gap            : 1.2rem;
+    padding-bottom : 0.4rem;
+}
+
+.affiliation-chip {
+    display       : inline-flex;
+    align-items   : center;
+    gap           : 1rem;
+    padding       : 0.8rem 1.4rem;
+    border-radius : 12px;
+    background    : var(--surface-subtle);
+    border        : 1px solid var(--border-subtle);
+}
+
+.affiliation-chip__icon {
+    width           : 3.2rem;
+    height          : 3.2rem;
+    border-radius   : 8px;
+    background      : var(--accent-soft);
+    border          : 1px solid var(--accent-border);
+    color           : var(--accent);
+    display         : inline-flex;
+    align-items     : center;
+    justify-content : center;
+    flex-shrink     : 0;
+}
+
+.affiliation-chip__text {
+    display        : flex;
+    flex-direction : column;
+    line-height    : 1.3;
+}
+
+.affiliation-chip__title {
+    font-size   : 1.35rem;
+    font-weight : 600;
+    color       : var(--ink-1);
+}
+
+.affiliation-chip__sub {
+    font-size : 1.2rem;
+    color     : var(--ink-3);
+}
+
+.profile-identity {
+    max-width : 84rem;
+}
+
+.profile-name {
+    font-family    : var(--font-2);
+    font-size      : clamp(2.65rem, 4.2vw, 4.6rem);
+    font-weight    : 800;
+    line-height    : 1.12;
+    letter-spacing : -0.03em;
+    color          : var(--ink-1);
+    margin         : 0 0 0.7rem;
+}
+
+.u-nowrap {
+    white-space : nowrap;
+}
+
+.profile-headline {
+    font-family : var(--font-1);
+    font-size   : clamp(1.75rem, 2vw, 2.15rem);
+    font-weight : 600;
+    line-height : 1.35;
+    color       : var(--accent);
+    margin      : 0 0 0.9rem;
+}
+
+.profile-positioning {
+    font-size   : 1.65rem;
+    font-weight : 400;
+    line-height : 1.55;
+    color       : var(--ink-2);
+    max-width   : 66ch;
+    margin      : 0 0 1.4rem;
+}
+
+.profile-meta-line {
+    display       : flex;
+    flex-wrap     : wrap;
+    align-items   : center;
+    gap           : 0.7rem 1.4rem;
+    font-size     : 1.4rem;
+    font-weight   : 500;
+    color         : var(--ink-3);
+    margin-bottom : 2.4rem;
+}
+
+.profile-meta-item {
+    display     : inline-flex;
+    align-items : center;
+    gap         : 0.6rem;
+}
+
+.profile-meta-item svg {
+    color       : var(--accent);
+    flex-shrink : 0;
+}
+
+.profile-meta-sep {
+    color : var(--border-strong);
+}
+
+/* Quick Action Buttons below Headline */
+.profile-actions {
+    display   : flex;
+    flex-wrap : wrap;
+    gap       : 1.1rem;
+}
+
+.action-btn {
+    display         : inline-flex;
+    align-items     : center;
+    justify-content : center;
+    gap             : 0.85rem;
+    height          : 4.6rem;
+    padding         : 0 2.2rem;
+    border-radius   : 999px;
+    font-family     : var(--font-1);
+    font-size       : 1.3rem;
+    font-weight     : 600;
+    letter-spacing  : 0.04em;
+    text-decoration : none;
+    white-space     : nowrap;
+    cursor          : pointer;
+    border          : 1px solid var(--border-strong);
+    background      : var(--surface-card);
+    color           : var(--ink-1);
+    transition      : transform 0.3s var(--ease-fluid), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.action-btn svg {
+    width       : 1.7rem;
+    height      : 1.7rem;
+    flex-shrink : 0;
+    transition  : transform 0.3s var(--ease-fluid);
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+    transform        : translate3d(0, -2px, 0);
+    background-color : var(--accent-soft);
+    border-color     : var(--accent);
+    color            : var(--accent);
+    outline          : none;
+}
+
+.action-btn--primary {
+    background   : var(--accent);
+    border-color : var(--accent);
+    color        : #FFFFFF;
+    box-shadow   : 0 8px 20px rgba(10, 102, 194, 0.24);
+}
+
+.action-btn--primary:hover,
+.action-btn--primary:focus-visible {
+    background   : var(--accent-hover);
+    border-color : var(--accent-hover);
+    color        : #FFFFFF;
+    box-shadow   : 0 12px 26px rgba(29, 78, 216, 0.32);
+}
+
+.action-btn--ghost {
+    background   : var(--surface-subtle);
+    border-color : var(--border-subtle);
+    color        : var(--ink-2);
+}
+
+/* -------------------------------------------------------------------
+ * 2. About / Executive Summary & Core Competencies
+ * ------------------------------------------------------------------- */
+.about-summary {
+    font-size   : 1.75rem;
+    font-weight : 400;
+    line-height : 1.72;
+    color       : var(--ink-2);
+    max-width   : 86ch;
+}
+
+.skills-domains {
+    display               : grid;
+    grid-template-columns : repeat(2, minmax(0, 1fr));
+    gap                   : 1.6rem;
+    margin-top            : 2.6rem;
+    padding-top           : 2.6rem;
+    border-top            : 1px solid var(--border-subtle);
+}
+
+.skill-domain-card {
+    background    : var(--surface-subtle);
+    border        : 1px solid var(--border-subtle);
+    border-radius : var(--radius-sub);
+    padding       : 2rem 2.2rem;
+    transition    : border-color 0.3s ease, transform 0.35s var(--ease-fluid), background-color 0.3s ease;
+}
+
+.skill-domain-card:hover {
+    border-color     : var(--accent-border);
+    background-color : #FFFFFF;
+    transform        : translate3d(0, -2px, 0);
+}
+
+.skill-domain-card__title {
+    font-family    : var(--font-1);
+    font-size      : 1.2rem;
+    font-weight    : 700;
+    text-transform : uppercase;
+    letter-spacing : 0.14em;
+    color          : var(--accent);
+    margin         : 0 0 1.2rem;
+}
+
+.pill-list {
+    list-style : none;
+    margin     : 0;
+    padding    : 0;
+    display    : flex;
+    flex-wrap  : wrap;
+    gap        : 0.7rem;
+}
+
+.pill-list li {
+    display       : inline-flex;
+    align-items   : center;
+    padding       : 0.45rem 1.15rem;
+    border-radius : 999px;
+    background    : var(--surface-card);
+    border        : 1px solid var(--border-subtle);
+    font-size     : 1.32rem;
+    font-weight   : 500;
+    line-height   : 1.4;
+    color         : var(--ink-2);
+}
+
+/* -------------------------------------------------------------------
+ * 3. Selected Works (Strict Priority Order, Clean Thumbnail Cards)
+ * ------------------------------------------------------------------- */
+.works-grid {
+    display               : grid;
+    grid-template-columns : repeat(3, minmax(0, 1fr));
+    gap                   : 2.2rem;
+}
+
+.work-card {
+    display        : flex;
+    flex-direction : column;
+    background     : var(--surface-card);
+    border         : 1px solid var(--border-subtle);
+    border-radius  : 14px;
+    overflow       : hidden;
+    transition     : transform 0.45s var(--ease-fluid), border-color 0.35s ease, box-shadow 0.45s var(--ease-fluid);
+    will-change    : transform;
+}
+
+.work-card:hover {
+    transform    : translate3d(0, -6px, 0);
+    border-color : var(--accent-border);
+    box-shadow   : var(--shadow-card-hover);
+}
+
+.work-card__media {
+    position      : relative;
+    aspect-ratio  : 16 / 9;
+    overflow      : hidden;
+    background    : var(--surface-subtle);
+    border-bottom : 1px solid var(--border-subtle);
+}
+
+.work-card__media img {
+    width       : 100%;
+    height      : 100%;
+    object-fit  : cover;
+    display     : block;
+    transition  : transform 0.65s var(--ease-fluid);
+    will-change : transform;
+}
+
+.work-card:hover .work-card__media img {
+    transform : scale(1.05);
+}
+
+.work-card__order {
+    position                : absolute;
+    top                     : 1.2rem;
+    left                    : 1.2rem;
+    padding                 : 0.38rem 1.05rem;
+    border-radius           : 999px;
+    background              : rgba(255, 255, 255, 0.92);
+    backdrop-filter         : blur(8px);
+    -webkit-backdrop-filter : blur(8px);
+    border                  : 1px solid var(--border-strong);
+    box-shadow              : 0 2px 10px rgba(15, 23, 42, 0.08);
+    font-size               : 1.08rem;
+    font-weight             : 700;
+    letter-spacing          : 0.1em;
+    text-transform          : uppercase;
+    color                   : var(--ink-1);
+}
+
+.work-card__body {
+    display        : flex;
+    flex-direction : column;
+    flex           : 1 1 auto;
+    padding        : 2.2rem;
+}
+
+.work-card__title {
+    font-family    : var(--font-2);
+    font-size      : 2.05rem;
+    font-weight    : 700;
+    line-height    : 1.25;
+    letter-spacing : -0.02em;
+    color          : var(--ink-1);
+    margin         : 0 0 0.85rem;
+    transition     : color 0.25s ease;
+}
+
+.work-card:hover .work-card__title {
+    color : var(--accent);
+}
+
+.work-card__summary {
+    font-size     : 1.46rem;
+    font-weight   : 400;
+    line-height   : 1.58;
+    color         : var(--ink-2);
+    margin-bottom : 1.8rem;
+}
+
+.work-card__tags {
+    list-style : none;
+    margin     : auto 0 1.8rem;
+    padding    : 0;
+    display    : flex;
+    flex-wrap  : wrap;
+    gap        : 0.55rem;
+}
+
+.work-card__tags li {
+    padding       : 0.32rem 0.9rem;
+    border-radius : 6px;
+    background    : var(--surface-pill);
+    border        : 1px solid var(--border-subtle);
+    font-size     : 1.18rem;
+    font-weight   : 500;
+    line-height   : 1.4;
+    color         : var(--ink-2);
+}
+
+.work-card__footer {
+    margin-top  : 0;
+    padding-top : 1.6rem;
+    border-top  : 1px solid var(--border-subtle);
+}
+
+.work-card__btn {
+    display         : inline-flex;
+    align-items     : center;
+    justify-content : space-between;
+    width           : 100%;
+    padding         : 1.1rem 1.5rem;
+    border-radius   : 10px;
+    background      : var(--accent-soft);
+    border          : 1px solid var(--accent-border);
+    color           : var(--accent);
+    font-size       : 1.25rem;
+    font-weight     : 600;
+    letter-spacing  : 0.04em;
+    text-decoration : none;
+    transition      : background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.work-card__btn svg {
+    transition : transform 0.3s var(--ease-fluid);
+}
+
+.work-card__btn:hover,
+.work-card__btn:focus-visible {
+    background   : var(--accent);
+    border-color : var(--accent);
+    color        : #FFFFFF;
+    outline      : none;
+}
+
+.work-card__btn:hover svg,
+.work-card__btn:focus-visible svg {
+    transform : translate3d(3px, -3px, 0);
+}
+
+/* -------------------------------------------------------------------
+ * 4. Work Experience Timeline (Modernized LinkedIn Flow)
+ * ------------------------------------------------------------------- */
+.exp-timeline {
+    position     : relative;
+    margin-top   : 0.4rem;
+    padding-left : 3.4rem;
+}
+
+.exp-timeline::before {
+    content    : "";
+    position   : absolute;
+    top        : 1.2rem;
+    bottom     : 1.2rem;
+    left       : 0.7rem;
+    width      : 2px;
+    background : linear-gradient(180deg, var(--accent) 0%, var(--border-subtle) 100%);
+    border-radius : 2px;
+}
+
+.exp-item {
+    position      : relative;
+    background    : var(--surface-subtle);
+    border        : 1px solid var(--border-subtle);
+    border-radius : var(--radius-sub);
+    padding       : 2.5rem 2.8rem;
+    transition    : border-color 0.3s ease, transform 0.4s var(--ease-fluid), background-color 0.3s ease;
+}
+
+.exp-item + .exp-item {
+    margin-top : 2rem;
+}
+
+.exp-item:hover {
+    border-color     : var(--accent-border);
+    background-color : #FFFFFF;
+    transform        : translate3d(4px, 0, 0);
+}
+
+.exp-item__dot {
+    position      : absolute;
+    left          : -3.2rem;
+    top           : 3rem;
+    width         : 1.15rem;
+    height        : 1.15rem;
+    border-radius : 50%;
+    background    : var(--accent);
+    box-shadow    : 0 0 0 5px var(--surface-card), 0 0 0 7px rgba(10, 102, 194, 0.16);
+}
+
+.exp-item__top {
+    display         : flex;
+    align-items     : flex-start;
+    justify-content : space-between;
+    gap             : 1.6rem;
+    margin-bottom   : 1.5rem;
+}
+
+.exp-item__role {
+    font-family    : var(--font-2);
+    font-size      : 2.15rem;
+    font-weight    : 700;
+    line-height    : 1.25;
+    letter-spacing : -0.02em;
+    color          : var(--ink-1);
+    margin         : 0 0 0.35rem;
+}
+
+.exp-item__org {
+    font-size   : 1.55rem;
+    font-weight : 600;
+    color       : var(--accent);
+}
+
+.exp-item__date {
+    padding        : 0.45rem 1.25rem;
+    border-radius  : 999px;
+    background     : var(--surface-card);
+    border         : 1px solid var(--border-subtle);
+    font-size      : 1.18rem;
+    font-weight    : 600;
+    letter-spacing : 0.06em;
+    text-transform : uppercase;
+    color          : var(--ink-3);
+    white-space    : nowrap;
+    flex-shrink    : 0;
+}
+
+.exp-bullets {
+    list-style     : none;
+    margin         : 0;
+    padding        : 0;
+    display        : flex;
+    flex-direction : column;
+    gap            : 0.85rem;
+}
+
+.exp-bullets li {
+    position     : relative;
+    padding-left : 1.9rem;
+    font-size    : 1.52rem;
+    font-weight  : 400;
+    line-height  : 1.6;
+    color        : var(--ink-2);
+}
+
+.exp-bullets li::before {
+    content       : "";
+    position      : absolute;
+    left          : 0;
+    top           : 0.95rem;
+    width         : 6px;
+    height        : 6px;
+    border-radius : 50%;
+    background    : var(--accent);
+    opacity       : 0.85;
+}
+
+/* -------------------------------------------------------------------
+ * 5. Certifications, Education & Highlights
+ * ------------------------------------------------------------------- */
+.credentials-grid {
+    display               : grid;
+    grid-template-columns : 1.12fr 0.88fr;
+    gap                   : 2.4rem;
+}
+
+.credential-col-title {
+    font-family    : var(--font-1);
+    font-size      : 1.2rem;
+    font-weight    : 700;
+    text-transform : uppercase;
+    letter-spacing : 0.14em;
+    color          : var(--accent);
+    margin         : 0 0 1.4rem;
+}
+
+.credential-stack {
+    display        : flex;
+    flex-direction : column;
+    gap            : 1.4rem;
+}
+
+.credential-card {
+    background    : var(--surface-subtle);
+    border        : 1px solid var(--border-subtle);
+    border-radius : var(--radius-sub);
+    padding       : 2rem 2.2rem;
+    transition    : border-color 0.3s ease, transform 0.35s var(--ease-fluid), background-color 0.3s ease;
+}
+
+.credential-card:hover {
+    border-color     : var(--accent-border);
+    background-color : #FFFFFF;
+    transform        : translate3d(0, -3px, 0);
+}
+
+.credential-card__top {
+    display         : flex;
+    align-items     : flex-start;
+    justify-content : space-between;
+    gap             : 1.2rem;
+    margin-bottom   : 0.5rem;
+}
+
+.credential-card__title {
+    font-family : var(--font-2);
+    font-size   : 1.72rem;
+    font-weight : 700;
+    line-height : 1.3;
+    color       : var(--ink-1);
+    margin      : 0;
+}
+
+.credential-card__date {
+    font-size      : 1.18rem;
+    font-weight    : 600;
+    letter-spacing : 0.08em;
+    text-transform : uppercase;
+    color          : var(--ink-3);
+    white-space    : nowrap;
+}
+
+.credential-card__issuer {
+    font-size     : 1.45rem;
+    font-weight   : 500;
+    color         : var(--ink-2);
+    margin-bottom : 1.1rem;
+}
+
+.credential-card__meta-row {
+    display         : flex;
+    flex-wrap       : wrap;
+    align-items     : center;
+    justify-content : space-between;
+    gap             : 0.8rem 1.4rem;
+    padding-top     : 1rem;
+    border-top      : 1px solid var(--border-subtle);
+}
+
+.credential-id {
+    font-family   : var(--font-mono);
+    font-size     : 1.22rem;
+    color         : var(--ink-2);
+    background    : var(--surface-card);
+    padding       : 0.32rem 0.9rem;
+    border-radius : 6px;
+    border        : 1px solid var(--border-subtle);
+}
+
+.credential-verify {
+    display     : inline-flex;
+    align-items : center;
+    gap         : 0.45rem;
+    font-size   : 1.25rem;
+    font-weight : 600;
+    color       : var(--accent);
+}
+
+.credential-verify:hover {
+    color : var(--accent-hover);
+}
+
+.highlights-box {
+    margin-top    : 1.6rem;
+    padding       : 2.1rem 2.2rem;
+    border-radius : var(--radius-sub);
+    background    : var(--accent-soft);
+    border        : 1px solid var(--accent-border);
+}
+
+.highlights-box__list {
+    list-style     : none;
+    margin         : 0;
+    padding        : 0;
+    display        : flex;
+    flex-direction : column;
+    gap            : 0.9rem;
+}
+
+.highlights-box__list li {
+    position     : relative;
+    padding-left : 1.8rem;
+    font-size    : 1.42rem;
+    line-height  : 1.55;
+    color        : var(--ink-2);
+}
+
+.highlights-box__list li strong {
+    color : var(--ink-1);
+}
+
+.highlights-box__list li::before {
+    content       : "";
+    position      : absolute;
+    left          : 0;
+    top           : 0.82rem;
+    width         : 6px;
+    height        : 6px;
+    border-radius : 50%;
+    background    : var(--accent);
+}
+
+/* -------------------------------------------------------------------
+ * 6. Contact & Social Footer (One-Click Copy + Social Links)
+ * ------------------------------------------------------------------- */
+.contact-lead {
+    font-size     : 1.7rem;
+    font-weight   : 400;
+    line-height   : 1.6;
+    color         : var(--ink-2);
+    margin-bottom : 2.4rem;
+    max-width     : 64ch;
+}
+
+.contact-tiles {
+    display               : grid;
+    grid-template-columns : repeat(3, minmax(0, 1fr));
+    gap                   : 1.6rem;
+    margin-bottom         : 2.4rem;
+}
+
+.contact-tile {
+    display         : flex;
+    flex-direction  : column;
+    justify-content : space-between;
+    gap             : 1.4rem;
+    padding         : 2rem 2.2rem;
+    border-radius   : var(--radius-sub);
+    background      : var(--surface-subtle);
+    border          : 1px solid var(--border-subtle);
+    transition      : border-color 0.3s ease, transform 0.35s var(--ease-fluid), background-color 0.3s ease;
+}
+
+.contact-tile:hover {
+    border-color     : var(--accent-border);
+    background-color : #FFFFFF;
+    transform        : translate3d(0, -3px, 0);
+}
+
+.contact-tile__label {
+    font-size      : 1.15rem;
+    font-weight    : 700;
+    letter-spacing : 0.14em;
+    text-transform : uppercase;
+    color          : var(--accent);
+    margin-bottom  : 0.45rem;
+}
+
+.contact-tile__value {
+    font-size   : 1.55rem;
+    font-weight : 600;
+    color       : var(--ink-1);
+    word-break  : break-word;
+    display     : block;
+}
+
+.contact-tile__value:hover {
+    color : var(--accent);
+}
+
+.copy-btn {
+    align-self      : flex-start;
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 0.6rem;
+    height          : auto;
+    line-height     : 1.2;
+    padding         : 0.65rem 1.25rem;
+    margin          : 0;
+    border-radius   : 999px;
+    background      : var(--surface-card);
+    border          : 1px solid var(--border-strong);
+    color           : var(--ink-2);
+    font-size       : 1.15rem;
+    font-weight     : 600;
+    letter-spacing  : 0.06em;
+    text-transform  : uppercase;
+    cursor          : pointer;
+    transition      : background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-fluid);
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+    background   : var(--accent);
+    border-color : var(--accent);
+    color        : #FFFFFF;
+    outline      : none;
+}
+
+.copy-btn.is-copied {
+    background   : var(--accent);
+    border-color : var(--accent);
+    color        : #FFFFFF;
+}
+
+.social-links-grid {
+    display               : grid;
+    grid-template-columns : repeat(4, minmax(0, 1fr));
+    gap                   : 1.4rem;
+    padding-top           : 2.2rem;
+    border-top            : 1px solid var(--border-subtle);
+}
+
+.social-link-card {
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    gap             : 1rem;
+    padding         : 1.45rem 1.8rem;
+    border-radius   : 12px;
+    background      : var(--surface-subtle);
+    border          : 1px solid var(--border-subtle);
+    color           : var(--ink-1);
+    text-decoration : none;
+    transition      : transform 0.35s var(--ease-fluid), border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.social-link-card__left {
+    display     : flex;
+    align-items : center;
+    gap         : 1.1rem;
+}
+
+.social-link-card__icon {
+    color       : var(--accent);
+    display     : inline-flex;
+    flex-shrink : 0;
+}
+
+.social-link-card__name {
+    font-size   : 1.45rem;
+    font-weight : 600;
+    line-height : 1.2;
+}
+
+.social-link-card__arrow {
+    color      : var(--ink-3);
+    transition : transform 0.3s var(--ease-fluid), color 0.3s ease;
+}
+
+.social-link-card:hover,
+.social-link-card:focus-visible {
+    transform    : translate3d(0, -3px, 0);
+    border-color : var(--accent);
+    background   : var(--accent-soft);
+    color        : var(--accent);
+    outline      : none;
+}
+
+.social-link-card:hover .social-link-card__arrow,
+.social-link-card:focus-visible .social-link-card__arrow {
+    transform : translate3d(3px, -3px, 0);
+    color     : var(--accent);
+}
+
+/* Footer refinement */
+.s-footer {
+    border-top     : 1px solid var(--border-subtle);
+    margin-top     : 2rem;
+    padding-top    : 2.8rem;
+    padding-bottom : 4rem;
+    color          : var(--ink-3);
+}
+
+.s-footer .row {
+    max-width : 1120px;
+}
+
+.ss-copyright span {
+    color : var(--ink-3);
+}
+
+.ss-copyright span::after {
+    color : var(--border-strong);
+}
+
+.ss-go-top {
+    top   : -2.6rem;
+    right : var(--gutter);
+}
+
+.ss-go-top a {
+    border-radius    : 12px;
+    background-color : var(--surface-card);
+    border-color     : var(--border-strong);
+    box-shadow       : 0 4px 12px rgba(15, 23, 42, 0.08);
+    transition       : transform 0.3s var(--ease-fluid), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.ss-go-top svg path {
+    fill : var(--ink-1);
+}
+
+.ss-go-top a:hover,
+.ss-go-top a:focus-visible {
+    transform    : translate3d(0, -3px, 0);
+    background   : var(--accent);
+    border-color : var(--accent);
+}
+
+.ss-go-top a:hover svg path,
+.ss-go-top a:focus-visible svg path {
+    fill : #FFFFFF;
+}
+
+/* Smooth reveal animation helper (IntersectionObserver driven) */
+[data-reveal] {
+    opacity     : 0;
+    transform   : translate3d(0, 26px, 0);
+    transition  : opacity 0.75s var(--ease-fluid), transform 0.75s var(--ease-fluid);
+    will-change : opacity, transform;
+}
+
+[data-reveal].is-visible {
+    opacity   : 1;
+    transform : translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        opacity    : 1;
+        transform  : none;
+        transition : none;
+    }
+
+    .work-card,
+    .work-card__media img,
+    .action-btn,
+    .profile-banner__art {
+        transition : none;
+        transform  : none;
+    }
+}
+
+/* -------------------------------------------------------------------
+ * Responsive Breakpoints
+ * ------------------------------------------------------------------- */
+@media screen and (max-width: 1080px) {
+    .works-grid {
+        grid-template-columns : repeat(2, minmax(0, 1fr));
+    }
+
+    .credentials-grid {
+        grid-template-columns : 1fr;
+    }
+
+    .social-links-grid {
+        grid-template-columns : repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .profile-top-row {
+        flex-direction : column;
+        align-items    : flex-start;
+    }
+
+    .card-section-head {
+        flex-direction : column;
+        align-items    : flex-start;
+    }
+
+    .section-sub {
+        text-align : left;
+    }
+
+    .contact-tiles {
+        grid-template-columns : 1fr;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .main-nav-wrap {
+        background-color : #FFFFFF;
+        border-bottom    : 1px solid var(--border-subtle);
+        box-shadow       : 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    .main-nav {
+        padding : 1rem 0 1.4rem;
+    }
+
+    .main-nav a {
+        font-family    : var(--font-2);
+        font-size      : 1.8rem;
+        font-weight    : 600;
+        line-height    : 1.45;
+        letter-spacing : -0.01em;
+        text-align     : left;
+        padding        : 1.1rem 2.4rem;
+        color          : var(--ink-1);
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus {
+        color : var(--accent);
+    }
+
+    .main-nav .current a {
+        background-color : var(--accent-soft);
+        color            : var(--accent);
+    }
+
+    .skills-domains {
+        grid-template-columns : 1fr;
+    }
+
+    .works-grid {
+        grid-template-columns : 1fr;
+    }
+
+    .profile-meta-line {
+        gap : 0.6rem 1.4rem;
+    }
+
+    .profile-meta-sep {
+        display : none;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .s-content {
+        padding-top : calc(var(--header-height) + 2rem);
+    }
+
+    .feed-container {
+        width : 94%;
+        gap   : 2rem;
+    }
+
+    .profile-card {
+        padding : 2.4rem 2rem;
+    }
+
+    .profile-hero-card {
+        padding : 0;
+    }
+
+    .profile-banner {
+        height : 17rem;
+    }
+
+    .profile-banner__badge {
+        top       : 1.6rem;
+        right     : 1.6rem;
+        bottom    : auto;
+        font-size : 1rem;
+        padding   : 0.5rem 1.1rem;
+    }
+
+    .profile-header-body {
+        padding : 0 2rem 2.6rem;
+    }
+
+    .profile-top-row {
+        margin-top : -6.2rem;
+        gap        : 1.6rem;
+    }
+
+    .profile-avatar-wrap {
+        width  : 12.2rem;
+        height : 12.2rem;
+    }
+
+    .profile-meta-line {
+        flex-direction : column;
+        align-items    : flex-start;
+        gap            : 0.55rem;
+    }
+
+    .profile-meta-sep {
+        display : none;
+    }
+
+    .action-btn {
+        flex           : 1 1 calc(50% - 0.55rem);
+        padding        : 0 1rem;
+        font-size      : 1.2rem;
+        letter-spacing : 0.02em;
+        white-space    : nowrap;
+    }
+
+    .exp-timeline {
+        padding-left : 2.4rem;
+    }
+
+    .exp-item {
+        padding : 2rem 1.8rem;
+    }
+
+    .exp-item__dot {
+        left : -2.35rem;
+    }
+
+    .exp-item__top {
+        flex-direction : column;
+        gap            : 0.9rem;
+    }
+
+    .social-links-grid {
+        grid-template-columns : 1fr;
+    }
+
+    .ss-go-top {
+        top   : -2.2rem;
+        right : 2rem;
+    }
+}
