@@ -9,33 +9,47 @@
 
     const PROJECTS = [
         {
-            count: "01 / 03",
+            count: "01 / 04",
+            badge: "Featured Flagship Project",
+            title: "NetGit",
+            summary: "An interactive 360° network security advisor, diagnostics dashboard, and configuration management tool featuring live watch mode, multi-PC comparison, and Nmap/Wireshark telemetry connectors.",
+            tags: ["Python", "Network Diagnostics", "Nmap", "Wireshark", "360° Watch Mode"],
+            image: "images/works/netgit-architecture.svg",
+            domain: "360° Network Security & Diagnostics",
+            priority: "Featured Flagship #01",
+            repo: "https://github.com"
+        },
+        {
+            count: "02 / 04",
+            badge: "",
             title: "Enterprise Redundant Network Lab",
             summary: "High-availability enterprise network topology with dual ISP links (ISP-1/ISP-2), redundant routers, HA firewalls, distribution/access switches, and segmented VLAN 10/20/30 zones.",
             tags: ["Cisco", "Fortinet", "Sophos", "VLAN 10/20/30", "HA Failover"],
             image: "images/works/enterprise-network-lab.jpg",
             domain: "Network Architecture & Failover",
-            priority: "Featured #01",
+            priority: "Featured #02",
             repo: "https://github.com/siyaskc/enterprise-redundant-network-lab"
         },
         {
-            count: "02 / 03",
+            count: "03 / 04",
+            badge: "",
             title: "MQTT Splunk SIEM Security",
             summary: "Real-time IoT security monitoring pipeline integrating Mosquitto MQTT Publisher/Subscriber/Broker telemetry with Splunk SIEM, SPL detection rules, and alert dashboards.",
             tags: ["Splunk SIEM", "Mosquitto MQTT", "SPL Rules", "Threat Detection"],
             image: "images/works/mqtt-splunk-siem.png",
             domain: "IoT Telemetry & SIEM Operations",
-            priority: "Featured #02",
+            priority: "Featured #03",
             repo: "https://github.com/siyaskc/mqtt-splunk-siem-security"
         },
         {
-            count: "03 / 03",
+            count: "04 / 04",
+            badge: "",
             title: "SentinelAI",
             summary: "M.Sc. Dissertation Project — Multi-model confidence-aware network intrusion detection platform featuring NSL-KDD preprocessing, five ML/DL models (Logistic Regression, Random Forest, XGBoost, MLP, Feature Transformer), an Ensemble & Confidence Engine, a FastAPI backend, and a React/Vite dashboard.",
             tags: ["M.Sc. Dissertation", "NSL-KDD", "FastAPI", "React / Vite", "XGBoost", "MLP", "Feature Transformer"],
             image: "images/works/sentinel-ai.jpg",
             domain: "M.Sc. Dissertation · Multi-Model NIDS",
-            priority: "Featured #03",
+            priority: "Featured #04",
             repo: "https://github.com/siyaskc/sentinelai-nids-dashboard"
         }
     ];
@@ -60,87 +74,104 @@
         }
     };
 
-    /* 2. 3D Hanging Lanyard ID Card Flip & Interactive Tilt/Glare
+    /* Security Helpers: Safe URL & Selector Validation
+     * -------------------------------------------------- */
+    const safeExternalUrl = function (rawUrl) {
+        try {
+            const parsed = new URL(String(rawUrl), window.location.origin);
+            return parsed.protocol === "https:" ? parsed.href : "https://github.com";
+        } catch (err) {
+            return "https://github.com";
+        }
+    };
+
+    const safeLocalAsset = function (rawPath) {
+        try {
+            const parsed = new URL(String(rawPath), window.location.origin);
+            return parsed.origin === window.location.origin ? parsed.pathname : "";
+        } catch (err) {
+            return "";
+        }
+    };
+
+    /* 2. 3D Hanging Lanyard ID Card Flip (Gentle Slow Pendulum Sway via CSS)
      * -------------------------------------------------- */
     const initLanyardCard = function () {
         const card3d = document.getElementById("id-card-3d");
         const flipToBack = document.getElementById("flip-to-back");
         const flipToFront = document.getElementById("flip-to-front");
-        const stage = document.getElementById("lanyard-stage");
 
         if (!card3d) return;
-
-        let rafPending = false;
-        let pointerX = 0;
-        let pointerY = 0;
-        const faces = card3d.querySelectorAll(".id-face");
-
-        const applyTilt = function () {
-            rafPending = false;
-            const flipped = card3d.classList.contains("is-flipped");
-            const baseRotateY = flipped ? 180 : 0;
-            const rotY = baseRotateY + pointerX * 9;
-            const rotX = -pointerY * 7;
-
-            card3d.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
-
-            const gx = (50 + pointerX * 32).toFixed(1) + "%";
-            const gy = (28 + pointerY * 28).toFixed(1) + "%";
-            faces.forEach(function (face) {
-                face.style.setProperty("--gx", gx);
-                face.style.setProperty("--gy", gy);
-            });
-        };
-
-        const setFlipped = function (flipped) {
-            card3d.classList.toggle("is-flipped", flipped);
-            if (!prefersReducedMotion && stage && (pointerX !== 0 || pointerY !== 0)) {
-                applyTilt();
-            } else {
-                card3d.style.transform = "";
-            }
-        };
 
         if (flipToBack) {
             flipToBack.addEventListener("click", function (e) {
                 e.stopPropagation();
-                setFlipped(true);
+                card3d.classList.add("is-flipped");
             });
         }
 
         if (flipToFront) {
             flipToFront.addEventListener("click", function (e) {
                 e.stopPropagation();
-                setFlipped(false);
+                card3d.classList.remove("is-flipped");
             });
         }
+    };
 
-        if (prefersReducedMotion || !stage) return;
+    /* 2b. Hero Watermark Cursor Radial Spotlight Glow
+     * -------------------------------------------------- */
+    const initWatermarkSpotlight = function () {
+        if (prefersReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            return;
+        }
 
-        stage.addEventListener("mousemove", function (e) {
-            const rect = stage.getBoundingClientRect();
-            pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-            pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-            if (!rafPending) {
-                rafPending = true;
-                window.requestAnimationFrame(applyTilt);
+        const hero = document.getElementById("home");
+        const watermark = document.getElementById("hero-watermark");
+        const glow = document.getElementById("hero-watermark-glow");
+        if (!hero || !watermark || !glow) return;
+
+        let rafId = null;
+        let lastX = 0;
+        let lastY = 0;
+
+        const updateSpotlight = function () {
+            rafId = null;
+            const rect = watermark.getBoundingClientRect();
+            const relX = lastX - rect.left;
+            const relY = lastY - rect.top;
+            const active =
+                relX >= -90 &&
+                relX <= rect.width + 90 &&
+                relY >= -110 &&
+                relY <= rect.height + 60;
+
+            glow.style.setProperty("--wm-x", relX.toFixed(1) + "px");
+            glow.style.setProperty("--wm-y", relY.toFixed(1) + "px");
+            glow.style.setProperty("--wm-op", active ? "1" : "0");
+        };
+
+        hero.addEventListener("pointermove", function (e) {
+            if (e.pointerType && e.pointerType !== "mouse") return;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (!rafId) {
+                rafId = window.requestAnimationFrame(updateSpotlight);
             }
         });
 
-        stage.addEventListener("mouseleave", function () {
-            pointerX = 0;
-            pointerY = 0;
-            card3d.style.transform = "";
-            faces.forEach(function (face) {
-                face.style.setProperty("--gx", "35%");
-                face.style.setProperty("--gy", "20%");
-            });
+        hero.addEventListener("pointerleave", function () {
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            glow.style.setProperty("--wm-op", "0");
         });
     };
 
     /* 3. Smooth Scroll Engine (60fps rAF EaseInOutCubic)
      * -------------------------------------------------- */
     const smoothScrollTo = function (selector) {
+        if (typeof selector !== "string" || !/^#[a-zA-Z0-9_-]+$/.test(selector)) return;
         const target = selector === "#top" ? document.body : document.querySelector(selector);
         if (!target) return;
 
@@ -187,6 +218,7 @@
      * -------------------------------------------------- */
     const initWorksShowcase = function () {
         const countEl = document.getElementById("showcase-count");
+        const badgeEl = document.getElementById("showcase-badge");
         const titleEl = document.getElementById("showcase-title");
         const summaryEl = document.getElementById("showcase-summary");
         const tagsEl = document.getElementById("showcase-tags");
@@ -213,23 +245,36 @@
             });
 
             if (countEl) countEl.textContent = proj.count;
+            if (badgeEl) {
+                const badgeText = proj.badge || "";
+                badgeEl.classList.toggle("is-hidden", !badgeText);
+                const labelSpan = badgeEl.querySelector("span:last-child");
+                if (labelSpan && badgeText) labelSpan.textContent = badgeText;
+            }
             if (titleEl) titleEl.textContent = proj.title;
             if (summaryEl) summaryEl.textContent = proj.summary;
             if (domainEl) domainEl.textContent = proj.domain;
             if (priorityEl) priorityEl.textContent = proj.priority;
-            if (repoEl) repoEl.href = proj.repo;
+            if (repoEl) {
+                repoEl.href = safeExternalUrl(proj.repo);
+                repoEl.rel = "noopener noreferrer";
+            }
 
             if (tagsEl) {
-                tagsEl.innerHTML = proj.tags.map(function (tag) {
-                    return "<li>" + tag + "</li>";
-                }).join("");
+                const tagNodes = proj.tags.map(function (tag) {
+                    const li = document.createElement("li");
+                    li.textContent = String(tag);
+                    return li;
+                });
+                tagsEl.replaceChildren.apply(tagsEl, tagNodes);
             }
 
             if (imageEl) {
+                const safeSrc = safeLocalAsset(proj.image);
                 imageEl.style.opacity = "0.35";
                 window.setTimeout(function () {
-                    imageEl.src = proj.image;
-                    imageEl.alt = proj.title + " architectural visual";
+                    if (safeSrc) imageEl.src = safeSrc;
+                    imageEl.alt = String(proj.title) + " architectural visual";
                     imageEl.style.opacity = "1";
                 }, 120);
             }
@@ -416,6 +461,7 @@
      * -------------------------------------------------- */
     initPreloader();
     initLanyardCard();
+    initWatermarkSpotlight();
     initSmoothLinks();
     initWorksShowcase();
     initScrollTracking();

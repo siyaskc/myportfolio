@@ -271,7 +271,7 @@ button {
     box-shadow    : 0 0 10px rgba(139, 138, 222, 0.75);
 }
 
-/* Giant Background Watermark */
+/* Giant Background Watermark with Cursor Radial Spotlight Glow */
 .hero-watermark {
     position       : absolute;
     left           : 0;
@@ -284,10 +284,34 @@ button {
     font-size      : clamp(72px, 14.2vw, 220px);
     line-height    : 0.9;
     letter-spacing : -0.04em;
-    color          : rgba(168, 175, 229, 0.10);
     pointer-events : none;
     user-select    : none;
     white-space    : nowrap;
+}
+
+.hero-watermark__base {
+    display : block;
+    color   : rgba(168, 175, 229, 0.085);
+}
+
+.hero-watermark__glow {
+    position                : absolute;
+    inset                   : 0;
+    display                 : block;
+    color                   : transparent;
+    -webkit-background-clip : text;
+    background-clip         : text;
+    background-image        : radial-gradient(
+        215px circle at var(--wm-x, 50%) var(--wm-y, 50%),
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(56, 232, 255, 0.82) 30%,
+        rgba(34, 211, 238, 0.28) 55%,
+        transparent 78%
+    );
+    opacity                 : var(--wm-op, 0);
+    transition              : opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    filter                  : drop-shadow(0 0 18px rgba(34, 211, 238, 0.24));
+    will-change             : opacity;
 }
 
 /* 3-Column Studio Stage Grid */
@@ -381,23 +405,31 @@ button {
     justify-content : flex-start;
     perspective     : 1200px;
     z-index         : 15;
+    touch-action    : pan-y;
 }
 
 /* Woven Lanyard Ribbon extending from top edge */
 .lanyard-strap {
-    position        : relative;
-    width           : 30px;
-    height          : 165px;
-    margin-top      : -120px;
-    background      : linear-gradient(90deg, #101017 0%, #1c1c29 45%, #101017 100%);
-    border-left     : 1px solid rgba(255, 255, 255, 0.08);
-    border-right    : 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow      : 0 12px 24px rgba(0, 0, 0, 0.55);
-    display         : flex;
-    align-items     : center;
-    justify-content : center;
-    overflow        : hidden;
+    position         : relative;
+    width            : 30px;
+    height           : 165px;
+    margin-top       : -120px;
+    background       : linear-gradient(90deg, #101017 0%, #1c1c29 45%, #101017 100%);
+    border-left      : 1px solid rgba(255, 255, 255, 0.08);
+    border-right     : 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow       : 0 12px 24px rgba(0, 0, 0, 0.55);
+    display          : flex;
+    align-items      : center;
+    justify-content  : center;
+    overflow         : hidden;
     transform-origin : top center;
+    will-change      : transform;
+    animation        : strapGentleSway 5.8s ease-in-out infinite;
+}
+
+@keyframes strapGentleSway {
+    0%, 100% { transform : rotate(-0.55deg); }
+    50%      { transform : rotate(0.55deg); }
 }
 
 .lanyard-strap__text {
@@ -439,23 +471,19 @@ button {
     box-shadow    : 0 3px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* Pendulum Swing Container */
+/* Pendulum Swing Container (Gentle 2.5deg ambient sway over 5.8s loop) */
 .lanyard-pendulum {
     transform-origin : 50% -26px;
     will-change      : transform;
-    animation        : gentleSway 6.5s ease-in-out infinite;
+    animation        : gentleSway 5.8s ease-in-out infinite;
 }
 
 @keyframes gentleSway {
-    0%, 100% { transform : rotate(-1.1deg); }
-    50%      { transform : rotate(1.1deg); }
+    0%, 100% { transform : rotate(-2.4deg); }
+    50%      { transform : rotate(2.4deg); }
 }
 
-.lanyard-pendulum:hover {
-    animation-play-state : paused;
-}
-
-/* 3D Flip & Mouse Tilt Container */
+/* 3D Flip Container */
 .id-card-3d {
     width           : 286px;
     height          : 416px;
@@ -476,7 +504,7 @@ button {
     backface-visibility : hidden;
     -webkit-backface-visibility : hidden;
     background          :
-        radial-gradient(65% 45% at var(--gx, 35%) var(--gy, 20%), rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(65% 45% at 35% 20%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 70%),
         linear-gradient(160deg, #f9fafe 0%, #eaedf6 52%, #e0e4f0 100%);
     color               : #0e0e14;
     padding             : 18px 18px 16px;
@@ -490,8 +518,21 @@ button {
     overflow            : hidden;
 }
 
+.id-face--front {
+    pointer-events : auto;
+}
+
 .id-face--back {
-    transform : rotateY(180deg);
+    transform      : rotateY(180deg);
+    pointer-events : none;
+}
+
+.id-card-3d.is-flipped .id-face--front {
+    pointer-events : none;
+}
+
+.id-card-3d.is-flipped .id-face--back {
+    pointer-events : auto;
 }
 
 /* Top card slot punch */
@@ -616,7 +657,7 @@ button {
     align-items     : center;
     justify-content : space-between;
     gap             : 8px;
-    padding         : 9px 2px;
+    padding         : 7px 2px;
     border          : 0;
     border-bottom   : 1px solid rgba(14, 14, 20, 0.09);
     background      : transparent;
@@ -666,11 +707,29 @@ button {
     gap         : 12px;
 }
 
-.id-qr {
-    width       : 58px;
-    height      : 58px;
-    flex-shrink : 0;
-    color       : #0e0e14;
+.id-issue--qr-only {
+    position        : relative;
+    justify-content : center;
+    align-items     : center;
+    padding-top     : 10px;
+    padding-bottom  : 2px;
+}
+
+.id-qr-img {
+    width         : 104px;
+    height        : 104px;
+    object-fit    : contain;
+    border-radius : 10px;
+    background    : #ffffff;
+    box-shadow    : 0 6px 16px rgba(14, 14, 20, 0.09);
+    border        : 1px solid rgba(14, 14, 20, 0.08);
+    display       : block;
+}
+
+.id-flip-btn--corner {
+    position : absolute;
+    right    : 0;
+    bottom   : 0;
 }
 
 .id-issue__meta {
@@ -879,11 +938,16 @@ button {
     height        : 318px;
     border-radius : 18px;
     border        : 1px solid rgba(14, 14, 20, 0.14);
-    background    : var(--folder-tab, linear-gradient(135deg, #4b52b4 0%, #8b94f0 100%));
+    background    : linear-gradient(135deg, #4b52b4 0%, #8b94f0 100%);
     box-shadow    : 0 18px 42px -14px rgba(14, 14, 20, 0.2);
     overflow      : hidden;
     transition    : transform 0.45s var(--ease-fluid), box-shadow 0.45s var(--ease-fluid);
 }
+
+.folder-shell--01 { background : linear-gradient(135deg, #1b2264 0%, #0d9488 100%); }
+.folder-shell--02 { background : linear-gradient(135deg, #2d3480 0%, #636cd4 100%); }
+.folder-shell--03 { background : linear-gradient(135deg, #4b5fc7 0%, #98a9ff 100%); }
+.folder-shell--04 { background : linear-gradient(135deg, #52597a 0%, #9ca4c4 100%); }
 
 .folder-card:hover .folder-shell,
 .folder-card.is-selected .folder-shell {
@@ -928,10 +992,10 @@ button {
     left            : 0;
     right           : 0;
     bottom          : 0;
-    height          : 238px;
+    height          : 226px;
     z-index         : 3;
     border-radius   : 14px 14px 16px 16px;
-    padding         : 22px 22px 20px;
+    padding         : 20px 22px 28px;
     display         : flex;
     flex-direction  : column;
     justify-content : space-between;
@@ -941,7 +1005,7 @@ button {
 
 .folder-card:hover .folder-pocket,
 .folder-card.is-selected .folder-pocket {
-    transform : translateY(34px) rotateX(-16deg);
+    transform : translateY(14px) rotateX(-12deg);
 }
 
 /* Folder Notch Lip on Top-Left */
@@ -1084,6 +1148,80 @@ button {
     background : #2a2e5c;
 }
 
+/* Featured Flagship Project Highlight (01: NetGit) */
+.folder-card--flagship {
+    grid-column           : 1 / -1;
+    display               : grid;
+    grid-template-columns : minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items           : center;
+    gap                   : 32px;
+    padding               : 24px;
+    border-radius         : 22px;
+    background            : linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 241, 255, 0.94) 100%);
+    border                : 1px solid rgba(45, 52, 128, 0.24);
+    box-shadow            : 0 24px 52px -20px rgba(22, 24, 58, 0.16);
+}
+
+.folder-card--flagship .folder-shell {
+    box-shadow : 0 22px 46px -14px rgba(27, 34, 100, 0.28);
+}
+
+.folder-card--flagship .folder-meta-foot {
+    margin-top : 0;
+    gap        : 12px;
+}
+
+.folder-flagship-row {
+    display     : flex;
+    align-items : center;
+    flex-wrap   : wrap;
+    gap         : 8px 12px;
+}
+
+.folder-flagship-badge {
+    display        : inline-flex;
+    align-items    : center;
+    gap            : 7px;
+    padding        : 5px 12px;
+    border-radius  : 999px;
+    background     : linear-gradient(135deg, #1b2264 0%, #0d9488 100%);
+    color          : #ffffff;
+    font-size      : 11px;
+    font-weight    : 600;
+    letter-spacing : 0.06em;
+    text-transform : uppercase;
+}
+
+.flagship-dot {
+    width         : 7px;
+    height        : 7px;
+    border-radius : 50%;
+    background    : #5eead4;
+    box-shadow    : 0 0 0 3px rgba(94, 234, 212, 0.25);
+}
+
+.folder-flagship-meta {
+    font-family    : var(--f-mono);
+    font-size      : 11px;
+    font-weight    : 500;
+    color          : #3c4678;
+}
+
+.folder-flagship-heading {
+    font-family    : var(--f-disp);
+    font-size      : clamp(24px, 2.4vw, 30px);
+    font-weight    : 600;
+    letter-spacing : -0.025em;
+    color          : var(--lt-ink);
+    margin         : 0;
+    line-height    : 1.15;
+}
+
+.folder-card--flagship .folder-summary {
+    font-size : 14.5px;
+    max-width : 54ch;
+}
+
 .desk-foot {
     margin-top      : 38px;
     padding-top     : 18px;
@@ -1116,12 +1254,39 @@ button {
     gap                   : clamp(28px, 4.5vw, 64px);
 }
 
+.showcase-head-meta {
+    display       : flex;
+    align-items   : center;
+    flex-wrap     : wrap;
+    gap           : 10px 14px;
+    margin-bottom : 14px;
+}
+
 .showcase-count {
     font-family    : var(--f-mono);
     font-size      : 12px;
     letter-spacing : 0.12em;
     color          : var(--soft);
-    margin-bottom  : 14px;
+    margin-bottom  : 0;
+}
+
+.showcase-flagship-badge {
+    display        : inline-flex;
+    align-items    : center;
+    gap            : 7px;
+    padding        : 4px 12px;
+    border-radius  : 999px;
+    background     : rgba(13, 148, 136, 0.16);
+    border         : 1px solid rgba(94, 234, 212, 0.35);
+    color          : #99f6e4;
+    font-size      : 11px;
+    font-weight    : 600;
+    letter-spacing : 0.06em;
+    text-transform : uppercase;
+}
+
+.showcase-flagship-badge.is-hidden {
+    display : none;
 }
 
 .showcase-title {
@@ -1969,6 +2134,28 @@ button {
 
     .folders-grid {
         grid-template-columns : repeat(2, minmax(0, 1fr));
+    }
+
+    .folder-card--flagship {
+        grid-column    : auto;
+        display        : flex;
+        flex-direction : column;
+        align-items    : stretch;
+        gap            : 0;
+        padding        : 0;
+        background     : transparent;
+        border         : none;
+        box-shadow     : none;
+        border-radius  : 0;
+    }
+
+    .folder-card--flagship .folder-meta-foot {
+        margin-top : 14px;
+        gap        : 10px;
+    }
+
+    .folder-flagship-heading {
+        display : none;
     }
 
     .showcase-grid,

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" role="img" aria-labelledby="netgit-title netgit-desc">
+  <title id="netgit-title">NetGit: 360° Network Security Advisor, Diagnostics Dashboard &amp; Configuration Management</title>
+  <desc id="netgit-desc">Architecture diagram illustrating Nmap and Wireshark telemetry connectors feeding into NetGit's Python 360° Security Advisor, Live Watch Mode, and Multi-PC Comparison dashboard.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafd"/>
+      <stop offset="100%" stop-color="#eef2fa"/>
+    </linearGradient>
+    <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d3480"/>
+      <stop offset="100%" stop-color="#4b5fc7"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4b5fc7"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0e1228" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Clean Studio Blueprint Backdrop -->
+  <rect width="880" height="540" rx="16" fill="url(#bgGrad)"/>
+  <g stroke="#dce3f2" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="90" x2="880" y2="90"/>
+    <line x1="0" y1="180" x2="880" y2="180"/>
+    <line x1="0" y1="270" x2="880" y2="270"/>
+    <line x1="0" y1="360" x2="880" y2="360"/>
+    <line x1="0" y1="450" x2="880" y2="450"/>
+    <line x1="176" y1="0" x2="176" y2="540"/>
+    <line x1="352" y1="0" x2="352" y2="540"/>
+    <line x1="528" y1="0" x2="528" y2="540"/>
+    <line x1="704" y1="0" x2="704" y2="540"/>
+  </g>
+
+  <!-- Title Header -->
+  <text x="40" y="54" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22.5" font-weight="700" fill="#11162b">
+    NetGit: 360° Network Security Advisor &amp; Diagnostics Dashboard
+  </text>
+  <text x="40" y="80" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="600" fill="#4b5fc7">
+    PYTHON  •  NMAP &amp; WIRESHARK CONNECTORS  •  360° WATCH MODE  •  MULTI-PC COMPARISON
+  </text>
+
+  <!-- Column Headers -->
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">
+    <text x="115" y="132">1. Telemetry Connectors</text>
+    <text x="335" y="132">2. Python Advisor Core</text>
+    <text x="570" y="132">3. Watch &amp; Comparison</text>
+    <text x="775" y="132">4. Dashboard</text>
+  </g>
+
+  <!-- Node 1: Telemetry Connectors -->
+  <g filter="url(#cardShadow)">
+    <rect x="35" y="156" width="160" height="292" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+    <rect x="35" y="156" width="160" height="38" rx="14" fill="#16183a"/>
+    <rect x="35" y="180" width="160" height="14" fill="#16183a"/>
+    <text x="115" y="180" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Telemetry Sources</text>
+
+    <rect x="51" y="212" width="128" height="62" rx="9" fill="#f1f5fd" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="115" y="238" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Nmap Connector</text>
+    <text x="115" y="257" font-family="ui-monospace, monospace" font-size="11" fill="#475569" text-anchor="middle">Ports / Services / OS</text>
+
+    <rect x="51" y="288" width="128" height="62" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="115" y="314" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">Wireshark Telemetry</text>
+    <text x="115" y="333" font-family="ui-monospace, monospace" font-size="11" fill="#047857" text-anchor="middle">Packet &amp; Flow Traces</text>
+
+    <rect x="51" y="364" width="128" height="62" rx="9" fill="#f1f5fd" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="115" y="390" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Host Configs</text>
+    <text x="115" y="409" font-family="ui-monospace, monospace" font-size="11" fill="#475569" text-anchor="middle">Routes / DNS / NICs</text>
+  </g>
+
+  <!-- Node 2: Python Core -->
+  <g filter="url(#cardShadow)">
+    <rect x="245" y="196" width="180" height="212" rx="14" fill="#ffffff" stroke="#4b5fc7" stroke-width="2"/>
+    <rect x="245" y="196" width="180" height="44" rx="14" fill="url(#indigoGrad)"/>
+    <rect x="245" y="226" width="180" height="14" fill="url(#indigoGrad)"/>
+    <text x="335" y="223" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">NetGit Python Core</text>
+
+    <rect x="261" y="256" width="148" height="36" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="335" y="278" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">360° Security Advisor</text>
+
+    <rect x="261" y="302" width="148" height="36" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="335" y="324" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">Config Management</text>
+
+    <rect x="261" y="348" width="148" height="36" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="335" y="370" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#065f46" text-anchor="middle">Diagnostic Engine</text>
+  </g>
+
+  <!-- Node 3A: Live 360 Watch Mode -->
+  <g filter="url(#cardShadow)">
+    <rect x="480" y="156" width="180" height="132" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+    <rect x="480" y="156" width="180" height="36" rx="14" fill="url(#emeraldGrad)"/>
+    <rect x="480" y="178" width="180" height="14" fill="url(#emeraldGrad)"/>
+    <text x="570" y="179" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">360° Live Watch Mode</text>
+    <text x="570" y="216" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Real-Time Posture Polling</text>
+    <text x="570" y="238" font-family="ui-monospace, monospace" font-size="11" fill="#475569" text-anchor="middle">Link / Latency / Ports</text>
+    <text x="570" y="260" font-family="ui-monospace, monospace" font-size="11" fill="#0d9488" text-anchor="middle">Instant Drift Alerts</text>
+  </g>
+
+  <!-- Node 3B: Multi-PC Comparison -->
+  <g filter="url(#cardShadow)">
+    <rect x="480" y="316" width="180" height="132" rx="14" fill="#ffffff" stroke="#4b5fc7" stroke-width="1.8"/>
+    <rect x="480" y="316" width="180" height="36" rx="14" fill="#2d3480"/>
+    <rect x="480" y="338" width="180" height="14" fill="#2d3480"/>
+    <text x="570" y="339" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">Multi-PC Comparison</text>
+    <text x="570" y="376" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">Cross-Host Baseline Diff</text>
+    <text x="570" y="398" font-family="ui-monospace, monospace" font-size="11" fill="#475569" text-anchor="middle">PC-A vs PC-B Snapshot</text>
+    <text x="570" y="420" font-family="ui-monospace, monospace" font-size="11" fill="#4b5fc7" text-anchor="middle">Versioned Audit Trail</text>
+  </g>
+
+  <!-- Node 4: Interactive Diagnostics Dashboard -->
+  <g filter="url(#cardShadow)">
+    <rect x="705" y="182" width="142" height="240" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.8"/>
+    <circle cx="723" cy="202" r="4" fill="#f43f5e"/>
+    <circle cx="737" cy="202" r="4" fill="#f59e0b"/>
+    <circle cx="751" cy="202" r="4" fill="#10b981"/>
+    <text x="776" y="232" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">360° Console</text>
+    <rect x="719" y="248" width="114" height="156" rx="8" fill="#1e293b"/>
+    <text x="727" y="270" font-family="ui-monospace, monospace" font-size="10" fill="#34d399">[WATCH] LIVE</text>
+    <text x="727" y="288" font-family="ui-monospace, monospace" font-size="10" fill="#93c5fd">nmap: 0 exposed</text>
+    <text x="727" y="308" font-family="ui-monospace, monospace" font-size="10" fill="#34d399">tshark: clean</text>
+    <text x="727" y="328" font-family="ui-monospace, monospace" font-size="10" fill="#fbbf24">diff: PC-1 / PC-2</text>
+    <text x="727" y="348" font-family="ui-monospace, monospace" font-size="10" fill="#e2e8f0">Advisor Score</text>
+    <text x="727" y="368" font-family="ui-monospace, monospace" font-size="10" fill="#a5b4fc">Config Synced</text>
+    <text x="727" y="390" font-family="ui-monospace, monospace" font-size="10" fill="#34d399">POSTURE: SECURE</text>
+  </g>
+
+  <!-- Connector Arrows -->
+  <path d="M 195 302 L 238 302" stroke="#4b5fc7" stroke-width="2.5" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 425 274 C 452 274, 452 222, 473 222" stroke="#0d9488" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 425 330 C 452 330, 452 382, 473 382" stroke="#4b5fc7" stroke-width="2.5" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 660 222 C 684 222, 684 265, 698 265" stroke="#0d9488" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 660 382 C 684 382, 684 345, 698 345" stroke="#4b5fc7" stroke-width="2.5" fill="none" marker-end="url(#arrowBlue)"/>
+
+  <!-- Footer Tagline -->
+  <text x="40" y="504" font-family="ui-monospace, monospace" font-size="12" fill="#64748b">
+    NetGit  •  Python  •  Network Diagnostics  •  Nmap  •  Wireshark  •  360° Watch Mode
+  </text>
+</svg>
