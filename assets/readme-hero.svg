@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" role="img" aria-label="Neon purple and pink security ID badge on a swaying lanyard with floating tool chips">
+  <title>Security ID badge on a lanyard</title>
+  <style>
+    .sway { transform-origin: 180px 0px; animation: sway 4s ease-in-out infinite; }
+    @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+    .bob  { animation: bob 3.4s ease-in-out infinite; }
+    .bob2 { animation: bob 4.4s ease-in-out infinite reverse; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .tw { animation: tw 2.6s ease-in-out infinite; }
+    @keyframes tw { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    .scan { animation: scan 3s linear infinite; }
+    @keyframes scan { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { transform: translateY(96px); opacity: 0; } }
+    text { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14052e"/>
+      <stop offset="1" stop-color="#3a0a5c"/>
+    </linearGradient>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9d4edd"/>
+      <stop offset="1" stop-color="#ff2e97"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d0a3f"/>
+      <stop offset="1" stop-color="#0e0422"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7b2ff7"/>
+      <stop offset="1" stop-color="#ff2e97"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="360" height="440" rx="22"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="360" height="440" fill="url(#bg)"/>
+
+    <g fill="#fff">
+      <circle cx="28" cy="70" r="1.5" class="tw"/>
+      <circle cx="320" cy="48" r="1.3" class="tw" style="animation-delay:.7s"/>
+      <circle cx="340" cy="250" r="1.5" class="tw" style="animation-delay:1.3s"/>
+      <circle cx="22" cy="330" r="1.2" class="tw" style="animation-delay:1.9s"/>
+      <circle cx="300" cy="410" r="1.4" class="tw" style="animation-delay:.4s"/>
+    </g>
+
+    <!-- swaying lanyard + badge -->
+    <g class="sway">
+      <path d="M150 0 L178 92" stroke="url(#strap)" stroke-width="14" stroke-linecap="butt"/>
+      <path d="M210 0 L182 92" stroke="url(#strap)" stroke-width="14" stroke-linecap="butt"/>
+      <rect x="168" y="86" width="24" height="22" rx="5" fill="#d9d9ff" stroke="#9d4edd" stroke-width="2"/>
+      <rect x="174" y="98" width="12" height="6" rx="2" fill="#14052e"/>
+
+      <rect x="80" y="108" width="200" height="290" rx="18" fill="url(#card)" stroke="#ff2e97" stroke-width="3" filter="url(#glow)"/>
+      <rect x="80" y="108" width="200" height="46" rx="18" fill="url(#head)"/>
+      <rect x="80" y="136" width="200" height="18" fill="url(#head)"/>
+      <text x="180" y="138" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="2">SECURITY</text>
+
+      <!-- avatar placeholder -->
+      <circle cx="180" cy="208" r="36" fill="#2a0f55" stroke="#00e5ff" stroke-width="3" filter="url(#glow)"/>
+      <text x="180" y="219" font-size="30" font-weight="700" fill="#ff7ac8" text-anchor="middle">SK</text>
+
+      <text x="180" y="270" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">MUHAMMED SIYAS K C</text>
+      <text x="180" y="290" font-size="11" fill="#ff7ac8" text-anchor="middle">Network Security Engineer</text>
+      <text x="180" y="306" font-size="11" fill="#c9a2ff" text-anchor="middle">SOC Analyst</text>
+
+      <rect x="104" y="322" width="152" height="1.5" fill="#7b2ff7"/>
+
+      <!-- barcode -->
+      <g fill="#ff2e97">
+        <rect x="104" y="336" width="3" height="40"/><rect x="110" y="336" width="2" height="40"/>
+        <rect x="115" y="336" width="5" height="40"/><rect x="123" y="336" width="2" height="40"/>
+        <rect x="128" y="336" width="3" height="40"/><rect x="134" y="336" width="6" height="40"/>
+        <rect x="143" y="336" width="2" height="40"/><rect x="148" y="336" width="4" height="40"/>
+        <rect x="155" y="336" width="2" height="40"/>
+      </g>
+      <!-- QR-ish block -->
+      <g fill="#00e5ff">
+        <rect x="190" y="336" width="14" height="14"/><rect x="236" y="336" width="14" height="14"/>
+        <rect x="190" y="362" width="14" height="14"/><rect x="212" y="344" width="8" height="8"/>
+        <rect x="224" y="356" width="8" height="8"/><rect x="214" y="366" width="8" height="8"/>
+        <rect x="238" y="364" width="12" height="12"/>
+      </g>
+      <rect x="196" y="342" width="2" height="2" fill="#14052e"/>
+      <rect x="242" y="342" width="2" height="2" fill="#14052e"/>
+      <rect x="196" y="368" width="2" height="2" fill="#14052e"/>
+
+      <!-- scan beam over the avatar area -->
+      <g clip-path="url(#frame)">
+        <rect class="scan" x="96" y="168" width="168" height="2.5" fill="#00e5ff" filter="url(#glow)"/>
+      </g>
+    </g>
+
+    <!-- floating tool chips -->
+    <g transform="translate(14,150)"><g class="bob">
+      <rect width="62" height="26" rx="13" fill="#0e0422" stroke="#00e5ff" stroke-width="2"/>
+      <text x="31" y="17" font-size="11" font-weight="700" fill="#00e5ff" text-anchor="middle">SIEM</text>
+    </g></g>
+    <g transform="translate(286,190)"><g class="bob2">
+      <rect width="62" height="26" rx="13" fill="#0e0422" stroke="#ff2e97" stroke-width="2"/>
+      <text x="31" y="17" font-size="11" font-weight="700" fill="#ff2e97" text-anchor="middle">VAPT</text>
+    </g></g>
+    <g transform="translate(10,282)"><g class="bob2">
+      <rect width="66" height="26" rx="13" fill="#0e0422" stroke="#c77dff" stroke-width="2"/>
+      <text x="33" y="17" font-size="11" font-weight="700" fill="#c77dff" text-anchor="middle">VLANs</text>
+    </g></g>
+    <g transform="translate(284,310)"><g class="bob">
+      <rect width="68" height="26" rx="13" fill="#0e0422" stroke="#ffd166" stroke-width="2"/>
+      <text x="34" y="17" font-size="11" font-weight="700" fill="#ffd166" text-anchor="middle">Splunk</text>
+    </g></g>
+
+    <text x="16" y="428" font-size="10" fill="#ff7ac8" opacity=".9">$ whoami --verified</text>
+  </g>
+  <rect x="1.5" y="1.5" width="357" height="437" rx="21" fill="none" stroke="#9d4edd" stroke-width="3" opacity=".9"/>
+</svg>
