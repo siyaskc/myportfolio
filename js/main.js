@@ -12,12 +12,13 @@
             count: "01 / 04",
             badge: "Featured Flagship Project",
             title: "NetGit",
-            summary: "An interactive 360° network security advisor, diagnostics dashboard, and configuration management tool featuring live watch mode, multi-PC comparison, and Nmap/Wireshark telemetry connectors.",
+            summary: "Evolved across multiple releases (v5+) as a cross-platform desktop network diagnostic & security advisor tool—featuring Layer 1–7 diagnostics, live watch mode, multi-PC comparison, and Nmap/Wireshark telemetry connectors.",
             tags: ["Python", "Network Diagnostics", "Nmap", "Wireshark", "360° Watch Mode"],
-            image: "images/works/netgit-architecture.svg",
+            image: "images/works/netgit-preview.png",
             domain: "360° Network Security & Diagnostics",
             priority: "Featured Flagship #01",
-            repo: "https://github.com"
+            repo: "https://github.com/siyaskc/NetGit",
+            liveUrl: "https://net-git.pages.dev/"
         },
         {
             count: "02 / 04",
@@ -226,6 +227,7 @@
         const priorityEl = document.getElementById("showcase-priority");
         const imageEl = document.getElementById("showcase-image");
         const repoEl = document.getElementById("showcase-repo");
+        const liveEl = document.getElementById("showcase-live");
 
         const folders = Array.from(document.querySelectorAll(".folder-card"));
         const dockItems = Array.from(document.querySelectorAll(".dock-item"));
@@ -258,6 +260,15 @@
             if (repoEl) {
                 repoEl.href = safeExternalUrl(proj.repo);
                 repoEl.rel = "noopener noreferrer";
+            }
+            if (liveEl) {
+                if (proj.liveUrl) {
+                    liveEl.href = safeExternalUrl(proj.liveUrl);
+                    liveEl.rel = "noopener noreferrer";
+                    liveEl.classList.remove("is-hidden");
+                } else {
+                    liveEl.classList.add("is-hidden");
+                }
             }
 
             if (tagsEl) {
