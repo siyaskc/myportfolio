@@ -1148,6 +1148,33 @@ button {
     background : #2a2e5c;
 }
 
+.folder-btn-group {
+    display     : inline-flex;
+    flex-wrap   : wrap;
+    align-items : center;
+    gap         : 8px;
+}
+
+.folder-btn-live {
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 6px;
+    padding         : 7px 14px;
+    border-radius   : 999px;
+    border          : 1px solid rgba(14, 14, 20, 0.16);
+    background      : rgba(255, 255, 255, 0.88);
+    color           : var(--lt-ink);
+    font-size       : 12px;
+    font-weight     : 600;
+    transition      : transform 0.25s var(--ease-fluid), border-color 0.25s ease, color 0.25s ease;
+}
+
+.folder-btn-live:hover {
+    transform    : translateY(-1px);
+    border-color : #2d3480;
+    color        : #2d3480;
+}
+
 /* Featured Flagship Project Highlight (01: NetGit) */
 .folder-card--flagship {
     grid-column           : 1 / -1;
@@ -1327,10 +1354,15 @@ button {
 }
 
 .showcase-cta-row {
-    display     : flex;
-    align-items : center;
-    gap         : 16px;
+    display       : flex;
+    flex-wrap     : wrap;
+    align-items   : center;
+    gap           : 12px;
     margin-bottom : 30px;
+}
+
+.pill-cta.is-hidden {
+    display : none;
 }
 
 .showcase-meta {
@@ -1739,6 +1771,13 @@ button {
     font-size     : 13.5px;
     color         : var(--lt-ink-2);
     margin-bottom : 12px;
+}
+
+.cred-card__scope {
+    font-size   : 13px;
+    line-height : 1.5;
+    color       : var(--lt-ink-2);
+    margin      : 0 0 12px;
 }
 
 .cred-card__foot {
