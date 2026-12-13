@@ -23,7 +23,7 @@ const MIME_TYPES = {
 
 const SECURITY_HEADERS = {
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
   "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -32,7 +32,7 @@ const SECURITY_HEADERS = {
   "Cross-Origin-Resource-Policy": "same-origin"
 };
 
-const BLOCKED_FILES = new Set(["server.js", "vercel.json", ".gitignore"]);
+const BLOCKED_FILES = new Set(["server.js", "vercel.json", ".gitignore", ".vercelignore", "readme.md"]);
 
 function startServer(port) {
   const server = http.createServer((req, res) => {
@@ -53,10 +53,12 @@ function startServer(port) {
 
     const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, "");
     const target = safePath === "/" || safePath === "\\" ? "index.html" : safePath.replace(/^[/\\]+/, "");
+    const normalizedLower = target.toLowerCase();
 
     if (
       target.split(/[/\\]/).some((seg) => seg.startsWith(".")) ||
-      BLOCKED_FILES.has(target.toLowerCase())
+      BLOCKED_FILES.has(normalizedLower) ||
+      normalizedLower.endsWith(".md")
     ) {
       res.writeHead(403, { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
       res.end("Forbidden");

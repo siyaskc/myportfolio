@@ -1,7 +1,5 @@
 /* ===================================================================
- * Studio Portfolio System — Inspired by kwoncj1025-cmd.github.io
- * Nocturnal Indigo Studio · Alabaster Desk · 3D Lanyard ID Card
- * Funnel Display + Funnel Sans · 60fps Hardware-Accelerated Motion
+ * Muhammed Siyas K C — Portfolio Stylesheet
  * =================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Funnel+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
@@ -127,7 +125,7 @@ button {
 }
 
 /* -------------------------------------------------------------------
- * Right-Edge Vertical Navigation Rail (.stn — Exact Reference Feel)
+ * Right-Edge Vertical Navigation Rail (.stn)
  * ------------------------------------------------------------------- */
 .stn {
     position       : fixed;
@@ -1918,7 +1916,7 @@ button {
 }
 
 /* -------------------------------------------------------------------
- * SCENE 06: Contact Closing Scene (Exact Reference Finale!)
+ * SCENE 06: Contact Section
  * ------------------------------------------------------------------- */
 .scene-contact {
     position        : relative;
@@ -1964,7 +1962,7 @@ button {
     color   : rgba(234, 235, 245, 0.36);
 }
 
-/* Floating tilted mini ID card echoing Reference Contact Scene */
+/* Mini ID card inside Contact Section */
 .mini-id-float {
     margin-top    : 28px;
     width         : 132px;
